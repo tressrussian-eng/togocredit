@@ -7,7 +7,7 @@ import { createClient } from '@/lib/supabase/client';
 import { SharedLayout } from '@/components/shared-layout';
 
 function OTPPageContent() {
-  const [otpDigits, setOtpDigits] = useState(['', '', '', '']);
+  const [otpDigits, setOtpDigits] = useState(['', '', '', '', '', '']);
   const [timer, setTimer] = useState(60);
   const [isTimerActive, setIsTimerActive] = useState(true);
   const [showExpiredModal, setShowExpiredModal] = useState(false);
@@ -197,7 +197,7 @@ const handleVerify = async () => {
       
       setTimer(60);
       setIsTimerActive(true);
-      setOtpDigits(['', '', '', '']);
+      setOtpDigits(['', '', '', '', '', '']);
       otpRefs.current[0]?.focus();
     } catch (error) {
       console.error('[v0] Error resending OTP:', error);
@@ -213,9 +213,9 @@ const handleVerify = async () => {
         body: JSON.stringify({ phoneNumber }),
       });
 
-      setTimer(45);
+      setTimer(60);
       setIsTimerActive(true);
-      setOtpDigits(['', '', '', '']);
+      setOtpDigits(['', '', '', '', '', '']);
       otpRefs.current[0]?.focus();
     } catch (error) {
       console.error('[v0] Error resending OTP:', error);
@@ -231,9 +231,9 @@ const handleVerify = async () => {
         body: JSON.stringify({ phoneNumber }),
       });
 
-      setTimer(45);
+      setTimer(60);
       setIsTimerActive(true);
-      setOtpDigits(['', '', '', '']);
+      setOtpDigits(['', '', '', '', '', '']);
       otpRefs.current[0]?.focus();
     } catch (error) {
       console.error('[v0] Error resending OTP:', error);
@@ -276,7 +276,7 @@ const handleVerify = async () => {
 
       {/* OTP Verification Section */}
       <h2 className="text-2xl sm:text-4xl font-black text-black mb-1 sm:mb-2">Vérifiez votre code</h2>
-      <p className="text-gray-500 text-sm sm:text-lg mb-6 sm:mb-8">Saisissez le code à 4 chiffres envoyé à +227{phoneNumber}</p>
+      <p className="text-gray-500 text-sm sm:text-lg mb-6 sm:mb-8">Saisissez le code à 6 chiffres envoyé à +228{phoneNumber}</p>
 
       {/* OTP Input Field */}
       <div className="mb-6 sm:mb-8">
